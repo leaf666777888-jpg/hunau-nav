@@ -6,7 +6,8 @@
   "description": "Bilingual directory of official Hunan Agricultural University websites.",
   "scripts": {
     "test": "node --test --test-isolation=none tests/core.test.js tests/data.test.js tests/i18n.test.js",
-    "test:e2e": "node tests/e2e.mjs"
+    "test:e2e": "node tests/e2e.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0"
