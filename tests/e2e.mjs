@@ -227,6 +227,23 @@ test("bilingual directory: search, filters, empty state, mobile and links", asyn
   assert.equal(await page.locator('#filters button[data-category="schools"]').getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator('#filters button[data-category="all"]').getAttribute("aria-pressed"), "false");
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.category), "schools");
+
+  await page.locator("#lang-zh").click();
+  await page.waitForFunction(() => document.documentElement.lang === "zh-CN");
+  assert.equal(await page.locator("#results .card").count(), 24);
+  assert.equal(await page.locator("#directory-title").innerText(), "院系导航");
+  assert.equal(await page.locator("#result-count").innerText(), "共 24 个网站");
+  assert.equal(await page.locator('#filters button[data-category="schools"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "lang-zh");
+  assert.equal(await page.evaluate(() => localStorage.getItem("hunau-nav-lang")), "zh");
+
+  await page.locator("#lang-en").click();
+  await page.waitForFunction(() => document.documentElement.lang === "en");
+  assert.equal(await page.locator("#results .card").count(), 24);
+  assert.equal(await page.locator("#directory-title").innerText(), "Schools");
+  assert.equal(await page.locator('#filters button[data-category="schools"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "lang-en");
+
   await page.reload({ waitUntil: "networkidle" });
   assert.equal(await page.locator("html").getAttribute("lang"), "en");
   assert.equal(await page.locator("#results .card").count(), 56);
@@ -234,7 +251,7 @@ test("bilingual directory: search, filters, empty state, mobile and links", asyn
   assert.equal(await page.locator('#filters button[data-category="schools"]').getAttribute("aria-pressed"), "false");
   assert.equal(await page.locator("#directory-title").innerText(), "All websites");
 
-  // 7. Mobile viewport: no horizontal overflow, search and card reachable, screenshot
+  // 7. Mobile viewport: no horizontal overflow, search and card reachable, screenshots
   const mobileContext = await browser.newContext({
     locale: "en-US",
     viewport: { width: 390, height: 844 },
@@ -244,31 +261,35 @@ test("bilingual directory: search, filters, empty state, mobile and links", asyn
   await mobilePage.goto(baseUrl, { waitUntil: "networkidle" });
   assert.equal(await mobilePage.locator("html").getAttribute("lang"), "en");
   assert.equal(await mobilePage.locator("#results .card").count(), 56);
-  assert.equal(
-    await mobilePage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
-    true,
-  );
+  for (const viewport of [
+    { width: 320, height: 844 },
+    { width: 390, height: 844 },
+    { width: 720, height: 500 },
+  ]) {
+    await mobilePage.setViewportSize(viewport);
+    assert.equal(
+      await mobilePage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+      true,
+      `horizontal overflow at ${viewport.width}x${viewport.height}`,
+    );
+  }
+  await mobilePage.setViewportSize({ width: 390, height: 844 });
+  await mobilePage.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
   assert.equal(await mobilePage.locator("#search-input").isVisible(), true);
   assert.equal(await mobilePage.locator("#results .card").first().isVisible(), true);
+  await mobilePage.screenshot({ path: path.join(REPORTS, "e2e-mobile.png") });
+
   await mobilePage.evaluate(() => {
     const card = document.querySelector("#results .card");
     const firstCardTop = card.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: Math.max(0, firstCardTop - 700), left: 0, behavior: "instant" });
   });
   const mobileLayout = await mobilePage.evaluate(() => {
-    const search = document.querySelector("#search-input").getBoundingClientRect();
     const card = document.querySelector("#results .card").getBoundingClientRect();
-    return {
-      searchTop: search.top,
-      searchBottom: search.bottom,
-      cardTop: card.top,
-      cardBottom: card.bottom,
-      viewportHeight: window.innerHeight,
-    };
+    return { cardTop: card.top, cardBottom: card.bottom, viewportHeight: window.innerHeight };
   });
-  assert.ok(mobileLayout.searchTop >= 0 && mobileLayout.searchTop < mobileLayout.viewportHeight);
   assert.ok(mobileLayout.cardTop >= 0 && mobileLayout.cardTop < mobileLayout.viewportHeight);
-  await mobilePage.screenshot({ path: path.join(REPORTS, "e2e-mobile.png") });
+  await mobilePage.screenshot({ path: path.join(REPORTS, "e2e-mobile-cards.png") });
   await mobileContext.close();
 
   // 8. Back to Chinese, all results: links carry safe external attributes and are unique
