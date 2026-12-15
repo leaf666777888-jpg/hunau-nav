@@ -1,0 +1,10 @@
+{
+  "name": "hunau-nav",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bilingual directory of official Hunan Agricultural University websites.",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/data.test.js"
+  }
+}
