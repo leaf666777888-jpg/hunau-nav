@@ -127,7 +127,7 @@ a:hover {
 .skip-link:focus {
   color: var(--cream);
   transform: translateY(0);
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--green-dark);
   outline-offset: 2px;
 }
 
@@ -162,7 +162,7 @@ a:hover {
 }
 
 .brand:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--green-dark);
   outline-offset: 4px;
 }
 
@@ -252,7 +252,7 @@ a:hover {
 }
 
 .lang-switch button:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--green-dark);
   outline-offset: 2px;
 }
 
@@ -348,13 +348,14 @@ html[lang="en"] .hero__lead {
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .search__input::placeholder {
   color: #78837b;
+  font-size: 15px;
   opacity: 1;
 }
 
@@ -407,7 +408,7 @@ html[lang="en"] .hero__lead {
 }
 
 .search__clear:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--green-dark);
   outline-offset: 2px;
 }
 
@@ -562,7 +563,7 @@ html[lang="en"] .hero__lead {
 }
 
 .filter:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--green-dark);
   outline-offset: 2px;
 }
 
@@ -646,7 +647,7 @@ html[lang="en"] .hero__lead {
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--green-dark);
   outline-offset: 2px;
 }
 
@@ -757,7 +758,7 @@ html[lang="en"] .hero__lead {
 
 .card:focus-visible {
   border-color: var(--green);
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--green-dark);
   outline-offset: 3px;
 }
 
@@ -1131,8 +1132,8 @@ html[lang="en"] .hero__lead {
 
   .filters {
     flex-wrap: nowrap;
-    margin-top: 16px;
-    padding-bottom: 6px;
+    margin: 16px -4px 0;
+    padding: 4px 4px 6px;
     overflow-x: auto;
     scrollbar-width: thin;
     -webkit-overflow-scrolling: touch;

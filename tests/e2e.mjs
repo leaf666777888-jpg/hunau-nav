@@ -48,6 +48,28 @@ function observe(page) {
   });
 }
 
+function parseRgbColor(value) {
+  const match = /rgba?\(([^)]+)\)/.exec(value);
+  if (!match) return null;
+  const parts = match[1].split(",").slice(0, 3).map((part) => Number.parseFloat(part));
+  return parts.length === 3 && parts.every(Number.isFinite) ? parts : null;
+}
+
+function linearChannel(value) {
+  const normalized = value / 255;
+  return normalized <= 0.03928 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4;
+}
+
+function relativeLuminance([red, green, blue]) {
+  return 0.2126 * linearChannel(red) + 0.7152 * linearChannel(green) + 0.0722 * linearChannel(blue);
+}
+
+function contrastRatio(foreground, background) {
+  const light = Math.max(relativeLuminance(foreground), relativeLuminance(background));
+  const dark = Math.min(relativeLuminance(foreground), relativeLuminance(background));
+  return (light + 0.05) / (dark + 0.05);
+}
+
 async function startServer() {
   server = http.createServer(async (req, res) => {
     try {
@@ -123,6 +145,29 @@ test("bilingual directory: search, filters, empty state, mobile and links", asyn
   assert.equal(await page.locator("#search-input").getAttribute("aria-label"), "搜索网站");
   assert.equal(await page.evaluate(() => localStorage.getItem("hunau-nav-lang")), null);
   await page.screenshot({ path: path.join(REPORTS, "e2e-desktop.png") });
+
+  // Keyboard focus must show an outline with at least 3:1 contrast against the paper background.
+  let focusedFilter = null;
+  for (let index = 0; index < 12; index += 1) {
+    await page.keyboard.press("Tab");
+    focusedFilter = await page.evaluate(() => {
+      const element = document.activeElement;
+      if (!(element instanceof HTMLElement)) return null;
+      const style = getComputedStyle(element);
+      return {
+        category: element.dataset.category ?? null,
+        outlineColor: style.outlineColor,
+        outlineWidth: Number.parseFloat(style.outlineWidth) || 0,
+      };
+    });
+    if (focusedFilter?.category === "all") break;
+  }
+  assert.equal(focusedFilter?.category, "all");
+  assert.ok(focusedFilter.outlineWidth >= 2, "filter focus outline must be at least 2px");
+  const outlineRgb = parseRgbColor(focusedFilter.outlineColor);
+  assert.ok(outlineRgb, `unexpected outline color: ${focusedFilter.outlineColor}`);
+  const focusContrast = contrastRatio(outlineRgb, [244, 240, 230]);
+  assert.ok(focusContrast >= 3, `focus outline contrast ${focusContrast.toFixed(2)}:1 must be >= 3:1`);
 
   // 2. English switch, focus, persistence and labels
   await page.locator("#lang-en").click();
@@ -212,6 +257,19 @@ test("bilingual directory: search, filters, empty state, mobile and links", asyn
   await page.locator('#filters button[data-category="admissions"]').click();
   assert.equal(await page.locator("#directory-title").innerText(), "Admissions & Careers");
   assert.equal(await page.locator("#results .empty").isVisible(), true);
+
+  // Clearing the search from the empty state must keep the active category.
+  await page.locator("#empty-clear").click();
+  assert.equal(await page.locator("#results .card").count(), 5);
+  assert.equal(await page.locator("#directory-title").innerText(), "Admissions & Careers");
+  assert.equal(await page.locator("#result-count").innerText(), "Websites: 5");
+  assert.equal(await page.locator('#filters button[data-category="admissions"]').getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator('#filters button[data-category="all"]').getAttribute("aria-pressed"), "false");
+  assert.equal(await page.locator("#search-input").inputValue(), "");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "search-input");
+
+  // Viewing all from the empty state resets both the category and the search.
+  await page.fill("#search-input", "zzzz-no-result");
   await page.locator("#empty-all").click();
   assert.equal(await page.locator("#results .card").count(), 56);
   assert.equal(await page.locator('#filters button[data-category="all"]').getAttribute("aria-pressed"), "true");
@@ -277,6 +335,14 @@ test("bilingual directory: search, filters, empty state, mobile and links", asyn
   await mobilePage.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: "instant" }));
   assert.equal(await mobilePage.locator("#search-input").isVisible(), true);
   assert.equal(await mobilePage.locator("#results .card").first().isVisible(), true);
+  const mobileInputFontSize = await mobilePage.evaluate(() =>
+    Number.parseFloat(getComputedStyle(document.querySelector("#search-input")).fontSize),
+  );
+  assert.ok(mobileInputFontSize >= 16, `mobile search font-size ${mobileInputFontSize}px must be >= 16px to prevent iOS focus zoom`);
+  const filterPaddingTop = await mobilePage.evaluate(() =>
+    Number.parseFloat(getComputedStyle(document.querySelector("#filters")).paddingTop),
+  );
+  assert.ok(filterPaddingTop >= 4, `filter scroller top padding ${filterPaddingTop}px must reserve room for focus outlines`);
   await mobilePage.screenshot({ path: path.join(REPORTS, "e2e-mobile.png") });
 
   await mobilePage.evaluate(() => {
