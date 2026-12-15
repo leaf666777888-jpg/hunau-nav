@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
-  <a class="skip-link" href="#directory">跳到网站列表</a>
+  <a class="skip-link" href="#directory" data-i18n="skipLink">跳到网站列表</a>
 
   <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
     <symbol id="icon-bolt" viewBox="0 0 24 24">
@@ -55,10 +55,15 @@
       <a class="brand" href="#top">
         <span class="brand__seal" aria-hidden="true">农</span>
         <span class="brand__text">
-          <span class="brand__name">湘农导航</span>
-          <span class="brand__sub">HUNAU LINKS</span>
+          <span class="brand__name" data-i18n="brand">湘农导航</span>
+          <span class="brand__sub" data-i18n="brandSub">HUNAU LINKS</span>
         </span>
       </a>
+
+      <div class="lang-switch" role="group" aria-label="语言选择">
+        <button type="button" id="lang-zh" lang="zh-CN" aria-pressed="true">中文</button>
+        <button type="button" id="lang-en" lang="en" aria-pressed="false">English</button>
+      </div>
     </div>
   </header>
 
@@ -66,28 +71,28 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow">湘农 · 校园导航</p>
+          <p class="eyebrow" data-i18n="eyebrow">湘农 · 校园导航</p>
           <h1>
-            <span>湖南农业大学</span>
-            <span class="hero__title-accent">常用网站导航</span>
+            <span data-i18n="heroLine1">湖南农业大学</span>
+            <span class="hero__title-accent" data-i18n="heroLine2">常用网站导航</span>
           </h1>
-          <p class="hero__lead">把学校常用的官方网站、教学科研、招生就业和校园服务入口整理在一处，打开就能用。</p>
+          <p class="hero__lead" data-i18n="lead">把学校常用的官方网站、教学科研、招生就业和校园服务入口整理在一处，打开就能用。</p>
         </div>
 
-        <aside class="hero__panel" aria-label="站点概况">
+        <aside class="hero__panel" id="hero-panel" aria-label="站点概况">
           <span class="hero__watermark" aria-hidden="true">农</span>
-          <p class="hero__panel-title">站点概况</p>
+          <p class="hero__panel-title" data-i18n="panelLabel">站点概况</p>
           <dl class="stats">
             <div class="stat">
-              <dt>收录官网</dt>
+              <dt data-i18n="statSites">收录官网</dt>
               <dd id="stat-sites">—</dd>
             </div>
             <div class="stat">
-              <dt>网站分类</dt>
+              <dt data-i18n="statCats">网站分类</dt>
               <dd id="stat-cats">—</dd>
             </div>
             <div class="stat">
-              <dt>最近核对</dt>
+              <dt data-i18n="statUpdated">最近核对</dt>
               <dd id="stat-updated" class="stat__date">—</dd>
             </div>
           </dl>
@@ -98,8 +103,8 @@
     <section class="directory container" id="directory" aria-labelledby="directory-title">
       <div class="directory__head">
         <div>
-          <p class="eyebrow">网站目录</p>
-          <h2 id="directory-title">全部网站</h2>
+          <p class="eyebrow" data-i18n="directoryEyebrow">网站目录</p>
+          <h2 id="directory-title" data-i18n="allSites">全部网站</h2>
         </div>
       </div>
       <div id="results" class="results"></div>
@@ -111,23 +116,23 @@
       <div class="footer__brand">
         <div class="footer__mark">
           <span class="brand__seal brand__seal--small" aria-hidden="true">农</span>
-          <span>湘农导航</span>
+          <span data-i18n="brand">湘农导航</span>
         </div>
-        <p class="footer__tagline">湖南农业大学常用网站导航</p>
+        <p class="footer__tagline" data-i18n="footerTagline">湖南农业大学常用网站导航</p>
       </div>
       <div class="footer__notes">
-        <p>本站为学习用途的导航页面，非湖南农业大学官方站点；链接整理自学校官网与公开页面。</p>
+        <p data-i18n="footerNote">本站为学习用途的导航页面，非湖南农业大学官方站点；链接整理自学校官网与公开页面。</p>
         <p class="footer__meta">
-          <span>数据来源：</span>
-          <a href="https://www.hunau.edu.cn/jgsz/" target="_blank" rel="noopener noreferrer">湖南农业大学官网 · 机构设置</a>
+          <span data-i18n="footerSourcePrefix">数据来源：</span>
+          <a href="https://www.hunau.edu.cn/jgsz/" target="_blank" rel="noopener noreferrer" data-i18n="footerSourceLink">湖南农业大学官网 · 机构设置</a>
           <span class="footer__dot" aria-hidden="true">·</span>
-          <span>链接核对：<span id="footer-checked"></span></span>
+          <span id="footer-checked"></span>
         </p>
       </div>
     </div>
     <div class="container footer__bottom">
-      <span>© 2026 湘农导航 · 非官方网站</span>
-      <span class="footer__en">HUNAU LINKS</span>
+      <span data-i18n="footerRights">© 2026 湘农导航 · 非官方网站</span>
+      <span class="footer__en" data-i18n="brandSub">HUNAU LINKS</span>
     </div>
   </footer>
 

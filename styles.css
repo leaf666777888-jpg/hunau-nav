@@ -210,6 +210,52 @@ a:hover {
   letter-spacing: 0.18em;
 }
 
+.lang-switch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.lang-switch button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-switch button:hover {
+  background: var(--green-soft);
+  color: var(--ink);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--cream);
+}
+
+.lang-switch button[aria-pressed="true"]:hover {
+  background: var(--green-dark);
+  color: var(--cream);
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 /* Hero */
 
 .hero {
@@ -760,6 +806,12 @@ html[lang="en"] .hero__lead {
 
   .brand__name {
     font-size: 16px;
+  }
+
+  .lang-switch button {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 12.5px;
   }
 
   .hero__grid {
