@@ -77,6 +77,13 @@
             <span class="hero__title-accent" data-i18n="heroLine2">常用网站导航</span>
           </h1>
           <p class="hero__lead" data-i18n="lead">把学校常用的官方网站、教学科研、招生就业和校园服务入口整理在一处，打开就能用。</p>
+          <form class="search" id="search-form" role="search">
+            <svg class="icon search__icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input class="search__input" id="search-input" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="搜索网站，如：图书馆、招生" aria-label="搜索网站">
+            <button type="button" id="search-clear" class="search__clear" aria-label="清空搜索" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg>
+            </button>
+          </form>
         </div>
 
         <aside class="hero__panel" id="hero-panel" aria-label="站点概况">
@@ -104,9 +111,11 @@
       <div class="directory__head">
         <div>
           <p class="eyebrow" data-i18n="directoryEyebrow">网站目录</p>
-          <h2 id="directory-title" data-i18n="allSites">全部网站</h2>
+          <h2 id="directory-title">全部网站</h2>
         </div>
+        <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
       </div>
+      <div class="filters" id="filters" role="group" aria-label="网站分类"></div>
       <div id="results" class="results"></div>
     </section>
   </main>
