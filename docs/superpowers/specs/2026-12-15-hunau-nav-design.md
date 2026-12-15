@@ -97,7 +97,7 @@
 
 | 中文名 | URL | 说明 |
 | --- | --- | --- |
-| 教务处 | https://jwc.hunau.edu.cn/ | 本科教学管理、通知与教务服务。 |
+| 教务处 | http://jwc.hunau.edu.cn/ | 本科教学管理、通知与教务服务。该站 HTTPS 证书已过期，沿用学校官网公布的 HTTP 地址。 |
 | 研究生院 | https://yjsy.hunau.edu.cn/ | 研究生教育管理、培养与学位工作。 |
 | 科学技术处 | https://kjc.hunau.edu.cn/ | 科研项目、成果管理与科技服务信息。 |
 | 社会科学处 | https://skc.hunau.edu.cn/ | 人文社会科学研究管理与项目信息。 |
@@ -164,7 +164,7 @@
 ### 4.4 链接核对
 
 - 来源页：学校主页、`https://www.hunau.edu.cn/jgsz/znbm/`、`/jgsz/zsdw/`、`/jgsz/qtzz/`、`/jgsz/xysz/` 及招生网等官网公开页面。
-- 2026-12-15 逐条检测：除教务系统需使用 HTTP 外，其余链接均以 HTTPS 返回 200；教务系统 HTTP 地址返回 200。最终实现时在 README 记录核对结果。
+- 2026-12-15 逐条检测：教务处 HTTPS 证书已过期，教务系统未启用 HTTPS，因此两者使用学校官网公布的 HTTP 地址（均返回 200）；其余 54 个链接均以 HTTPS 返回 200。最终实现时在 README 记录核对结果。
 
 ## 5. 视觉方向
 
@@ -467,7 +467,7 @@ export function getCategoryCounts(sites, categories)  // -> { all: number, [cate
 
 ## 13. 假设与风险
 
-- **官方站点的可用性不由本站控制**：个别站点可能临时维护、限制校外访问或启用 HTTPS 较慢。采用“教务系统保留 HTTP、其余用 HTTPS”的已核对地址；README 注明链接核对日期即可，不试图绕过官网限制。
+- **官方站点的可用性不由本站控制**：个别站点可能临时维护、限制校外访问或启用 HTTPS 较慢。采用“教务系统、教务处保留官网 HTTP 地址，其余用 HTTPS”的已核对地址；README 注明链接核对日期与 HTTP 原因即可，不试图绕过官网限制。
 - **英文名称是工作翻译**：页脚注明非官方，避免误导；不声称是官方译名。
 - **GitHub 授权需要用户参与**：这是在公网部署阶段唯一需要用户操作的环节；若用户不在场，无法完成公开部署。
 - **无 Node/浏览器环境时**：本机已有 Node 24 与 Edge；GitHub Pages 本身不需要 Node。测试依赖 `playwright-core` 作为 devDependency，若安装失败，仍可运行纯 Node 单元测试并用 Edge 手动截图验证。

@@ -135,7 +135,7 @@ export const sites = [
     category: "academics",
     name: { zh: "教务处", en: "Academic Affairs Office" },
     desc: { zh: "本科教学管理、通知与教务服务。", en: "Undergraduate academic affairs, notices and services." },
-    url: "https://jwc.hunau.edu.cn/",
+    url: "http://jwc.hunau.edu.cn/",
   },
   {
     id: "yjsy",
