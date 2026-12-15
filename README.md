@@ -4,6 +4,12 @@
 
 > 本站为学习用途的导航页面，**非湖南农业大学官方站点**。所有链接均整理自学校官网与公开页面，链接核对日期见下文。
 
+## 在线地址
+
+- **公网访问**：<https://leaf666777888-jpg.github.io/hunau-nav/>
+- **GitHub 仓库**：<https://github.com/leaf666777888-jpg/hunau-nav>
+- **部署状态**：GitHub Pages 已上线（`main` 分支根目录，构建状态 `built`，2026-12-15 验证）
+
 ## 预览
 
 | 桌面端（中文） | 手机端（English） |
@@ -57,6 +63,7 @@ pnpm run check:links   # 逐条 GET 检查 56 个官网链接（需要网络）
 - 单元测试：**20 个通过，0 失败**（核心逻辑 10 + 数据完整性 6 + 界面文案 4）。
 - E2E：**通过**，`pageerror` 与 `console.error` 为 0；390×844、320×844、720×500（约等于 1440×1000 在 200% 缩放下的布局宽度）均无横向溢出。
 - 链接核对：**56 / 56 返回 HTTP 200**。
+- 线上验收：公网页面返回 200；页面加载 56 张卡片；英文切换、Search `library` 得到 1 条结果、移动端布局正常、控制台错误为 0；抽查 5 个外链（信息门户、图书馆、本科招生网、教务处、农学院）均返回 200。
 
 ## 链接核对
 
@@ -114,7 +121,14 @@ hunau-nav/
 2. 仓库 **Settings → Pages**：Source 选 *Deploy from a branch*，Branch 选 `main`，目录选 `/ (root)`，保存。
 3. 等待 Pages 构建完成后，访问 `https://<用户名>.github.io/hunau-nav/`。
 
-> 在线地址与仓库链接会在部署完成后写入本节；如果尚未看到链接，说明公网部署尚未完成，请以仓库最新 `README` 为准。
+### 当前部署记录（2026-12-15）
+
+- 公开仓库：<https://github.com/leaf666777888-jpg/hunau-nav>（`Public`，默认分支 `main`）
+- Pages 来源：`main` 分支 `/ (root)`，已放置 `.nojekyll`，构建状态 `built`
+- 公网地址：<https://leaf666777888-jpg.github.io/hunau-nav/>（HTTP 200）
+- 线上验收：56 张卡片、中英切换、`library` 搜索、移动端布局与 5 个外链抽查全部通过，浏览器控制台无错误
+
+部署后如果再次更新代码，直接推送到 `main`，GitHub Pages 会自动重新发布。
 
 ## 内容维护
 
@@ -134,10 +148,13 @@ docs: add implementation plan for hunau-nav
 feat: build Chinese baseline for HUNAU website directory
 feat: add Chinese-English language switching
 feat: add search and category filters
+fix: use official HTTP URL for academic affairs office
+test: cover active-category language switch and narrow viewports
 docs: add README, link checker and screenshots
+docs: add live GitHub Pages link
 ```
 
-后续部署完成后会追加一条 `docs: add live GitHub Pages link` 提交。每个功能提交都对应可运行的页面与通过的测试；规格与计划本身也纳入了版本管理。
+每个功能提交都对应可运行的页面与通过的测试；规格与计划本身也纳入了版本管理。
 
 ## 声明
 
