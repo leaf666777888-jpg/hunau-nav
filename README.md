@@ -152,6 +152,7 @@ fix: use official HTTP URL for academic affairs office
 test: cover active-category language switch and narrow viewports
 docs: add README, link checker and screenshots
 docs: add live GitHub Pages link
+fix: improve focus visibility and mobile search accessibility
 ```
 
 每个功能提交都对应可运行的页面与通过的测试；规格与计划本身也纳入了版本管理。
